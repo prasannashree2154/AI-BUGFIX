@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Bug Fix Tool - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body" onload="loadWelcome()">
+  <div class="animated-bg">
+    <span class="blob blob1"></span>
+    <span class="blob blob2"></span>
+    <span class="blob blob3"></span>
+  </div>
+
+  <header class="topbar glass-strip">
+    <div>
+      <h1>AI BUG FIX</h1>
+      <p id="welcomeText">Welcome ✨</p>
+    </div>
+    <button type="button" class="secondary-btn small-btn" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="workspace glass-card">
+      <div class="section-heading">
+        <h2>Debug Your Code</h2>
+        <p>Paste code, select language, and get exact fixes with explanation.</p>
+      </div>
+
+      <div class="editor-area">
+        <label for="codeInput">Paste your code</label>
+        <textarea id="codeInput" placeholder="Paste your code here..."></textarea>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-box">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="C">C</option>
+            <option value="C++">C++</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="JavaScript">JavaScript</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="primary-btn" onclick="fixCode()">Fix Code</button>
+        <button type="button" class="secondary-btn" onclick="clearAll()">Clear</button>
+        <button type="button" class="secondary-btn" onclick="copyFixedCode()">Copy Fixed Code</button>
+      </div>
+    </section>
+
+    <section class="result-card glass-card">
+      <div class="result-header">
+        <h2>Analysis Result</h2>
+        <span id="statusBadge" class="status-badge">Ready</span>
+      </div>
+
+      <div id="loadingBar" class="loading-bar hidden"></div>
+
+      <div class="result-block">
+        <h3>Error</h3>
+        <p id="error">No analysis yet.</p>
+      </div>
+
+      <div class="result-block">
+        <h3>Fixed Code</h3>
+        <pre id="fixedCode"></pre>
+      </div>
+
+      <div class="result-block">
+        <h3>Explanation</h3>
+        <p id="explanation">Your explanation will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
